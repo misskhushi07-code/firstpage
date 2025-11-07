@@ -1,0 +1,21 @@
+{
+  "name": "my-dev-site",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+  "dev": "eleventy --serve --watch",
+  "build": "eleventy",
+  "clean": "rmdir /s /q _site || true",
+  "deploy": "gh-pages -d _site -b gh-pages"
+},
+
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.2",
+    "gh-pages": "^6.3.0"
+  }
+}

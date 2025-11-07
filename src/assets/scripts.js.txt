@@ -1,0 +1,12 @@
+document.addEventListener('DOMContentLoaded', function(){
+  var search = document.getElementById('search');
+  if(search){
+    search.addEventListener('input', function(){
+      var q = this.value.toLowerCase();
+      document.querySelectorAll('.container a').forEach(function(a){
+        var text = a.innerText.toLowerCase();
+        a.parentNode.style.display = text.indexOf(q) !== -1 ? '' : 'none';
+      });
+    });
+  }
+});

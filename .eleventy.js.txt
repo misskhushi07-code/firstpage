@@ -1,0 +1,19 @@
+module.exports = function(eleventyConfig) {
+  // Copy assets folder directly to output
+  eleventyConfig.addPassthroughCopy("src/assets");
+
+  // Optional: readable date filter
+  eleventyConfig.addFilter("readableDate", function(dateObj) {
+    return new Date(dateObj).toDateString();
+  });
+
+  return {
+    dir: {
+      input: "src",
+      includes: "_includes",
+      output: "_site"
+    },
+    markdownTemplateEngine: "njk",
+    htmlTemplateEngine: "njk"
+  };
+};

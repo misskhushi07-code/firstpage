@@ -1,0 +1,12 @@
+const fs = require('fs');
+
+module.exports = function(collectionApi) {
+  return collectionApi.getFilteredByGlob("src/articles/*.md").map(item => {
+    return {
+      title: item.data.title,
+      url: item.url,
+      description: item.data.description || "",
+      tags: item.data.tags || []
+    };
+  });
+};
